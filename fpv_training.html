@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan FPV Tiny Whoop</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 { color: #38bdf8; margin-bottom: 6px; }
+    h2 { color: #38bdf8; margin: 0 0 12px 0; font-size: 1.1rem; }
+
+    .progress-global {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .progress-global .label {
+      white-space: nowrap;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    .bar-wrap {
+      flex: 1;
+      background: #0f172a;
+      border-radius: 99px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .pct {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #38bdf8;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .section {
+      margin-bottom: 16px;
+      padding: 15px 18px;
+      background: #1e293b;
+      border-radius: 10px;
+      border-left: 3px solid #1e40af;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      color: #64748b;
+      background: #0f172a;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .section-count.complete {
+      color: #34d399;
+      background: #064e3b;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    label:hover { background: #0f172a55; }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: #38bdf8;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #475569;
+    }
+
+    .btn-reset {
+      display: block;
+      margin: 24px auto 0;
+      background: transparent;
+      border: 1px solid #334155;
+      color: #64748b;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+
+    .btn-reset:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🚁 Plan de Entrenamiento Tiny Whoop</h1>
+<p style="color:#64748b; margin-top:0; margin-bottom:16px;">4 semanas · Guardado automático en el navegador</p>
+
+<div class="progress-global">
+  <span class="label">Progreso total</span>
+  <div class="bar-wrap"><div class="bar-fill" id="globalBar"></div></div>
+  <span class="pct" id="globalPct">0%</span>
+</div>
+
+<div class="section" id="sec-s1">
+  <div class="section-header">
+    <h2>Semana 1 – Control básico</h2>
+    <span class="section-count" id="count-s1">0/4</span>
+  </div>
+  <label><input type="checkbox" data-id="s1_1"> Hover estable</label>
+  <label><input type="checkbox" data-id="s1_2"> Movimiento en cuadrado</label>
+  <label><input type="checkbox" data-id="s1_3"> Pasar por puertas grandes</label>
+  <label><input type="checkbox" data-id="s1_4"> Mantener altura constante</label>
+</div>
+
+<div class="section" id="sec-s2">
+  <div class="section-header">
+    <h2>Semana 2 – Coordinación</h2>
+    <span class="section-count" id="count-s2">0/4</span>
+  </div>
+  <label><input type="checkbox" data-id="s2_1"> Circuito simple</label>
+  <label><input type="checkbox" data-id="s2_2"> Giros controlados</label>
+  <label><input type="checkbox" data-id="s2_3"> Figura en 8</label>
+  <label><input type="checkbox" data-id="s2_4"> Empezar modo Acro</label>
+</div>
+
+<div class="section" id="sec-s3">
+  <div class="section-header">
+    <h2>Semana 3 – Precisión</h2>
+    <span class="section-count" id="count-s3">0/4</span>
+  </div>
+  <label><input type="checkbox" data-id="s3_1"> Slalom entre objetos</label>
+  <label><input type="checkbox" data-id="s3_2"> Pasar obstáculos repetidamente</label>
+  <label><input type="checkbox" data-id="s3_3"> Línea recta baja</label>
+  <label><input type="checkbox" data-id="s3_4"> Altura constante en movimiento</label>
+</div>
+
+<div class="section" id="sec-s4">
+  <div class="section-header">
+    <h2>Semana 4 – Fluidez</h2>
+    <span class="section-count" id="count-s4">0/4</span>
+  </div>
+  <label><input type="checkbox" data-id="s4_1"> Circuito continuo</label>
+  <label><input type="checkbox" data-id="s4_2"> Mejorar tiempos</label>
+  <label><input type="checkbox" data-id="s4_3"> Movimientos suaves</label>
+  <label><input type="checkbox" data-id="s4_4"> Recuperación tras errores</label>
+</div>
+
+<div class="section" id="sec-p">
+  <div class="section-header">
+    <h2>Indicadores de progreso</h2>
+    <span class="section-count" id="count-p">0/4</span>
+  </div>
+  <label><input type="checkbox" data-id="p1"> Menos crashes</label>
+  <label><input type="checkbox" data-id="p2"> Mejor control</label>
+  <label><input type="checkbox" data-id="p3"> Trayectorias repetibles</label>
+  <label><input type="checkbox" data-id="p4"> Vuelo más suave</label>
+</div>
+
+<button class="btn-reset" id="btnReset">Reiniciar progreso</button>
+
+<script>
+  const sections = [
+    { id: 's1', keys: ['s1_1','s1_2','s1_3','s1_4'] },
+    { id: 's2', keys: ['s2_1','s2_2','s2_3','s2_4'] },
+    { id: 's3', keys: ['s3_1','s3_2','s3_3','s3_4'] },
+    { id: 's4', keys: ['s4_1','s4_2','s4_3','s4_4'] },
+    { id: 'p',  keys: ['p1','p2','p3','p4'] },
+  ];
+
+  const allCheckboxes = document.querySelectorAll("input[type='checkbox']");
+
+  function updateGlobal() {
+    const total = allCheckboxes.length;
+    const checked = [...allCheckboxes].filter(c => c.checked).length;
+    const pct = Math.round((checked / total) * 100);
+    document.getElementById('globalBar').style.width = pct + '%';
+    document.getElementById('globalPct').textContent = pct + '%';
+  }
+
+  function updateSection(secId, keys) {
+    const cbs = keys.map(k => document.querySelector(`[data-id="${k}"]`));
+    const checked = cbs.filter(c => c && c.checked).length;
+    const countEl = document.getElementById('count-' + secId);
+    countEl.textContent = checked + '/' + keys.length;
+    countEl.classList.toggle('complete', checked === keys.length);
+  }
+
+  // Load saved state
+  allCheckboxes.forEach(cb => {
+    if (localStorage.getItem(cb.dataset.id) === 'true') {
+      cb.checked = true;
+      cb.parentElement.classList.add('done');
+    }
+    cb.addEventListener('change', () => {
+      localStorage.setItem(cb.dataset.id, cb.checked);
+      cb.parentElement.classList.toggle('done', cb.checked);
+      const sec = sections.find(s => s.keys.includes(cb.dataset.id));
+      if (sec) updateSection(sec.id, sec.keys);
+      updateGlobal();
+    });
+  });
+
+  // Init counters
+  sections.forEach(s => updateSection(s.id, s.keys));
+  updateGlobal();
+
+  // Reset
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (!confirm('¿Reiniciar todo el progreso?')) return;
+    allCheckboxes.forEach(cb => {
+      cb.checked = false;
+      cb.parentElement.classList.remove('done');
+      localStorage.removeItem(cb.dataset.id);
+    });
+    sections.forEach(s => updateSection(s.id, s.keys));
+    updateGlobal();
+  });
+</script>
+
+</body>
+</html>
